@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahri's Journey — Mini ARAM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       ÉCRAN D'INTRO
+  ══════════════════════════════════════════ -->
+  <div id="screen-intro" class="screen active">
+    <div class="intro-content">
+      <div class="intro-logo">🦊</div>
+      <h1 class="intro-title">AHRI'S JOURNEY</h1>
+      <p class="intro-sub">Mini ARAM — Survivre jusqu'au Nexus</p>
+      <div class="intro-controls">
+        <div class="control-grid">
+          <span class="key">Z</span><span>Haut</span>
+          <span class="key">S</span><span>Bas</span>
+          <span class="key">Q</span><span>Gauche</span>
+          <span class="key">D</span><span>Droite</span>
+          <span class="key">Clic</span><span>Attaque de base</span>
+          <span class="key">A</span><span>Orbe — aller-retour</span>
+          <span class="key">C</span><span>Souffles (auto)</span>
+          <span class="key">E</span><span>Charme — ralentit</span>
+          <span class="key">R</span><span>Dash (3 charges)</span>
+        </div>
+      </div>
+      <button id="btn-start" class="btn-primary">COMMENCER</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ÉCRAN DE JEU
+  ══════════════════════════════════════════ -->
+  <div id="screen-game" class="screen">
+    <!-- HUD supérieur -->
+    <div id="hud">
+      <div id="hud-left">
+        <div class="hud-label">AHRI</div>
+        <div class="health-bar-container">
+          <div id="ahri-hp-bar" class="health-bar player-bar"></div>
+          <span id="ahri-hp-text" class="hp-text">550 / 550</span>
+        </div>
+      </div>
+      <div id="hud-center">
+        <div id="phase-label">Phase 1</div>
+        <div id="phase-desc">Affronte Warwick</div>
+      </div>
+      <div id="hud-right">
+        <div id="enemy-hud">
+          <div class="hud-label" id="enemy-name">WARWICK</div>
+          <div class="health-bar-container">
+            <div id="enemy-hp-bar" class="health-bar enemy-bar"></div>
+            <span id="enemy-hp-text" class="hp-text">600 / 600</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cooldowns -->
+    <div id="spell-bar">
+      <div class="spell" id="spell-q">
+        <span class="spell-key">A</span>
+        <div class="spell-cd" id="cd-q"></div>
+        <span class="spell-name">Orbe</span>
+      </div>
+      <div class="spell" id="spell-w">
+        <span class="spell-key">C</span>
+        <div class="spell-cd" id="cd-w"></div>
+        <span class="spell-name">Souffles</span>
+      </div>
+      <div class="spell" id="spell-e">
+        <span class="spell-key">E</span>
+        <div class="spell-cd" id="cd-e"></div>
+        <span class="spell-name">Charme</span>
+      </div>
+      <div class="spell" id="spell-r">
+        <span class="spell-key">R</span>
+        <div class="spell-cd" id="cd-r"></div>
+        <span class="spell-name">Dash <span id="r-charges">3</span></span>
+      </div>
+    </div>
+
+    <!-- Canvas principal -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Message narratif (centre écran) -->
+    <div id="narrative-overlay" class="hidden">
+      <div id="narrative-box">
+        <p id="narrative-text"></p>
+        <button id="btn-continue" class="btn-primary">Continuer →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ÉCRAN GAME OVER
+  ══════════════════════════════════════════ -->
+  <div id="screen-gameover" class="screen">
+    <div class="over-content">
+      <div class="over-icon">💀</div>
+      <h2>GAME OVER</h2>
+      <p>Ahri est tombée au combat.</p>
+      <button id="btn-restart-over" class="btn-primary">Recommencer</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ÉCRAN VICTOIRE + QCM
+  ══════════════════════════════════════════ -->
+  <div id="screen-victory" class="screen">
+    <div class="victory-content">
+      <div class="victory-icon">🏆</div>
+      <h2 id="victory-title">VICTOIRE !</h2>
+      <p id="victory-text"></p>
+
+      <div id="qcm-section">
+        <h3>Quiz final</h3>
+        <div id="qcm-questions"></div>
+        <button id="btn-submit-qcm" class="btn-primary">Valider les réponses</button>
+        <div id="qcm-result" class="hidden"></div>
+        <button id="btn-restart-win" class="btn-primary hidden">Rejouer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
