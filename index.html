@@ -23,13 +23,38 @@
           <span class="key">Q</span><span>Gauche</span>
           <span class="key">D</span><span>Droite</span>
           <span class="key">Clic</span><span>Attaque de base</span>
-          <span class="key">A</span><span>Orbe — aller-retour</span>
-          <span class="key">C</span><span>Souffles (auto)</span>
-          <span class="key">E</span><span>Charme — ralentit</span>
-          <span class="key">R</span><span>Dash (3 charges)</span>
+          <span class="key" id="display-spell-q">A</span><span>Orbe — aller-retour</span>
+          <span class="key" id="display-spell-w">C</span><span>Souffles (auto)</span>
+          <span class="key" id="display-spell-e">E</span><span>Charme — ralentit</span>
+          <span class="key" id="display-spell-r">R</span><span>Dash (3 charges)</span>
         </div>
       </div>
-      <button id="btn-start" class="btn-primary">COMMENCER</button>
+      <div class="intro-buttons">
+        <button id="btn-start" class="btn-primary">COMMENCER</button>
+        <button id="btn-keybinds" class="btn-secondary">⚙️ Touches des sorts</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ÉCRAN CONFIG TOUCHES
+  ══════════════════════════════════════════ -->
+  <div id="screen-keybinds" class="screen">
+    <div class="keybind-content">
+      <h2 class="keybind-title">⚙️ Configuration des touches</h2>
+      <p class="keybind-sub">Clique sur un bouton puis appuie sur la touche souhaitée</p>
+      <div class="keybind-grid">
+        <span class="keybind-label">Orbe (aller-retour)</span>
+        <button class="keybind-btn" id="kb-q" data-spell="q">A</button>
+        <span class="keybind-label">Souffles (auto)</span>
+        <button class="keybind-btn" id="kb-w" data-spell="w">C</button>
+        <span class="keybind-label">Charme (ralentit)</span>
+        <button class="keybind-btn" id="kb-e" data-spell="e">E</button>
+        <span class="keybind-label">Dash (3 charges)</span>
+        <button class="keybind-btn" id="kb-r" data-spell="r">R</button>
+      </div>
+      <p class="keybind-warning" id="keybind-conflict"></p>
+      <button id="btn-keybinds-back" class="btn-primary">← Retour</button>
     </div>
   </div>
 

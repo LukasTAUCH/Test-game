@@ -324,3 +324,76 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg);
   0%, 100% { transform: scale(1); }
   50%       { transform: scale(1.1); }
 }
+
+/* ══════════════════════════
+   BOUTON SECONDAIRE + INTRO BUTTONS
+══════════════════════════ */
+.btn-secondary {
+  font-family: var(--font-main); font-size: 15px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  background: transparent;
+  color: var(--gold); border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 10px 28px; cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.btn-secondary:hover {
+  background: rgba(200,170,110,0.12);
+  transform: translateY(-2px);
+}
+.intro-buttons {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+
+/* ══════════════════════════
+   ÉCRAN CONFIG TOUCHES
+══════════════════════════ */
+#screen-keybinds {
+  background: radial-gradient(ellipse at 50% 40%, #1a1040 0%, #080810 70%);
+}
+.keybind-content {
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+  padding: 40px 20px;
+  animation: fadeUp 0.4s ease both;
+}
+.keybind-title {
+  font-family: var(--font-main); font-size: 32px; font-weight: 700;
+  color: var(--gold-bright); letter-spacing: 3px;
+}
+.keybind-sub {
+  font-family: var(--font-main); font-size: 16px;
+  color: var(--pink); letter-spacing: 1px;
+}
+.keybind-grid {
+  display: grid; grid-template-columns: 220px 120px;
+  gap: 14px 20px; align-items: center;
+}
+.keybind-label {
+  font-family: var(--font-main); font-size: 17px; font-weight: 600;
+  color: var(--text); text-align: right;
+}
+.keybind-btn {
+  font-family: var(--font-mono); font-size: 18px; font-weight: bold;
+  color: var(--gold-bright);
+  background: rgba(200,170,110,0.08);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 10px 0; width: 100%;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  text-transform: uppercase;
+}
+.keybind-btn:hover { background: rgba(200,170,110,0.18); }
+.keybind-btn.listening {
+  background: rgba(232,160,192,0.2);
+  border-color: var(--pink);
+  color: var(--pink);
+  animation: blink 0.6s ease infinite;
+}
+.keybind-warning {
+  font-family: var(--font-main); font-size: 14px;
+  color: var(--red); min-height: 20px; text-align: center;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+}

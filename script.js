@@ -22,13 +22,13 @@
 
 // Textes narratifs (modifie librement les valeurs)
 const GAME_TEXTS = {
-  warwick1Death   : "Warwick hurle et s'effondre. La voie est libre... pour l'instant. PS : Yo le gang Bien joué premier boss",
-  tower1Destroyed : "La première tour s'écroule dans un fracas de pierre et de magie. Avance, Ahri ! PS : Regle loi finance n° 1 toujours win !",
-  caitlynDeath    : "Caitlyn recule, son chapeau à terre. Elle ne voulait pas finir ainsi. pS : j'ai plus d'idée",
-  tower2Destroyed : "La deuxième tour tombe. Le Nexus adverse est presque à portée. pS: gg",
-  warwickFinalDeath: "Warwick s'effondre une nouvelle fois — mais cette fois, il ne se relèvera plus. Ps : Nouvelle règle",
-  caitlynFinalDeath: "Caitlyn lâche son fusil. La résistance est brisée. Ps : Mecredi pecs epaule",
-  nexusDestroyed  : "Le Nexus explose ! La victoire est totale. La lane est à Ahri. Ps : running",
+  warwick1Death   : "Warwick hurle et s'effondre. La voie est libre... pour l'instant.",
+  tower1Destroyed : "La première tour s'écroule dans un fracas de pierre et de magie. Avance, Ahri !",
+  caitlynDeath    : "Caitlyn recule, son chapeau à terre. Elle ne voulait pas finir ainsi.",
+  tower2Destroyed : "La deuxième tour tombe. Le Nexus adverse est presque à portée.",
+  warwickFinalDeath: "Warwick s'effondre une nouvelle fois — mais cette fois, il ne se relèvera plus.",
+  caitlynFinalDeath: "Caitlyn lâche son fusil. La résistance est brisée.",
+  nexusDestroyed  : "Le Nexus explose ! La victoire est totale. La lane est à Ahri.",
   finalText       : "Tu as traversé la lane de bout en bout, écrasé deux champions et rasé leurs défenses.\nMaintenant, prouve que tu as retenu la leçon."
 };
 
@@ -1146,21 +1146,11 @@ document.addEventListener('keydown', (e) => {
 
   if (!gameRunning || transitioning || !ahri || !ahri.alive) return;
 
-  // Compétences — AZERTY : A = KeyQ, C = KeyC, E = KeyE, R = KeyR
-  switch (e.code) {
-    case 'KeyQ': // touche A (AZERTY) — Orbe aller-retour
-      ahri.castQ(mousePos.x, mousePos.y);
-      break;
-    case 'KeyC': // touche C — Souffles
-      ahri.castW();
-      break;
-    case 'KeyE': // touche E — Charme
-      ahri.castE(mousePos.x, mousePos.y);
-      break;
-    case 'KeyR': // touche R — Dash
-      ahri.castR();
-      break;
-  }
+  // Compétences — touches configurables via KEYBINDS
+  if (e.code === KEYBINDS.q) ahri.castQ(mousePos.x, mousePos.y);
+  if (e.code === KEYBINDS.w) ahri.castW();
+  if (e.code === KEYBINDS.e) ahri.castE(mousePos.x, mousePos.y);
+  if (e.code === KEYBINDS.r) ahri.castR();
 });
 
 document.addEventListener('keyup', (e) => {
@@ -1370,6 +1360,132 @@ window.addEventListener('resize', () => {
 });
 
 /* ───────────────────────────────────────────────
+   TOUCHES CONFIGURABLES
+   Valeurs = e.code (position physique, indépendant AZERTY/QWERTY)
+   AZERTY par défaut : A=KeyQ, C=KeyC, E=KeyE, R=KeyR
+─────────────────────────────────────────────── */
+const KEYBINDS = {
+  q: 'KeyQ',  // touche A sur AZERTY
+  w: 'KeyC',  // touche C
+  e: 'KeyE',  // touche E
+  r: 'KeyR',  // touche R
+};
+
+// Touches de déplacement réservées (ne peuvent pas être assignées aux sorts)
+const MOVEMENT_CODES = new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
+
+// Convertit un e.code en lettre lisible sur clavier AZERTY
+function codeToAzerty(code) {
+  const map = {
+    'KeyQ':'A','KeyW':'Z','KeyE':'E','KeyR':'R','KeyT':'T','KeyY':'Y',
+    'KeyU':'U','KeyI':'I','KeyO':'O','KeyP':'P',
+    'KeyA':'Q','KeyS':'S','KeyD':'D','KeyF':'F','KeyG':'G','KeyH':'H',
+    'KeyJ':'J','KeyK':'K','KeyL':'L','KeyM':'M',
+    'KeyZ':'W','KeyX':'X','KeyC':'C','KeyV':'V','KeyB':'B','KeyN':'N',
+    'Digit1':'1','Digit2':'2','Digit3':'3','Digit4':'4','Digit5':'5',
+    'Digit6':'6','Digit7':'7','Digit8':'8','Digit9':'9','Digit0':'0',
+    'Space':'ESPACE','Tab':'TAB',
+    'F1':'F1','F2':'F2','F3':'F3','F4':'F4','F5':'F5',
+    'F6':'F6','F7':'F7','F8':'F8','F9':'F9','F10':'F10',
+  };
+  return map[code] || code.replace('Key','').replace('Digit','');
+}
+
+// Met à jour tous les affichages de touches (HUD spell bar + écran intro + écran keybinds)
+function refreshKeybindDisplays() {
+  // Intro screen
+  ['q','w','e','r'].forEach(s => {
+    const el = document.getElementById(`display-spell-${s}`);
+    if (el) el.textContent = codeToAzerty(KEYBINDS[s]);
+  });
+  // Spell bar en jeu
+  const spellKeyEls = {
+    q: document.querySelector('#spell-q .spell-key'),
+    w: document.querySelector('#spell-w .spell-key'),
+    e: document.querySelector('#spell-e .spell-key'),
+    r: document.querySelector('#spell-r .spell-key'),
+  };
+  ['q','w','e','r'].forEach(s => {
+    if (spellKeyEls[s]) spellKeyEls[s].textContent = codeToAzerty(KEYBINDS[s]);
+  });
+  // Boutons écran keybinds
+  ['q','w','e','r'].forEach(s => {
+    const btn = document.getElementById(`kb-${s}`);
+    if (btn) btn.textContent = codeToAzerty(KEYBINDS[s]);
+  });
+}
+
+// Logique de l'écran de configuration
+let listeningSpell = null; // quel sort est en attente de touche
+
+document.querySelectorAll('.keybind-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Désélectionner tous les autres
+    document.querySelectorAll('.keybind-btn').forEach(b => b.classList.remove('listening'));
+    listeningSpell = btn.dataset.spell;
+    btn.classList.add('listening');
+    btn.textContent = '...';
+    document.getElementById('keybind-conflict').textContent = '';
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!listeningSpell) return;
+
+  e.preventDefault();
+
+  const conflictEl = document.getElementById('keybind-conflict');
+
+  // Refuser Échap
+  if (e.code === 'Escape') {
+    document.querySelectorAll('.keybind-btn').forEach(b => b.classList.remove('listening'));
+    refreshKeybindDisplays();
+    listeningSpell = null;
+    conflictEl.textContent = '';
+    return;
+  }
+
+  // Refuser les touches de déplacement
+  if (MOVEMENT_CODES.has(e.code)) {
+    conflictEl.textContent = `⚠️ "${codeToAzerty(e.code)}" est réservée au déplacement !`;
+    document.getElementById(`kb-${listeningSpell}`).textContent = codeToAzerty(KEYBINDS[listeningSpell]);
+    document.getElementById(`kb-${listeningSpell}`).classList.remove('listening');
+    listeningSpell = null;
+    return;
+  }
+
+  // Détecter les conflits avec les autres sorts
+  const conflict = ['q','w','e','r'].find(s => s !== listeningSpell && KEYBINDS[s] === e.code);
+  if (conflict) {
+    const names = { q:'Orbe', w:'Souffles', e:'Charme', r:'Dash' };
+    conflictEl.textContent = `⚠️ "${codeToAzerty(e.code)}" est déjà utilisée par ${names[conflict]} !`;
+    document.getElementById(`kb-${listeningSpell}`).textContent = codeToAzerty(KEYBINDS[listeningSpell]);
+    document.getElementById(`kb-${listeningSpell}`).classList.remove('listening');
+    listeningSpell = null;
+    return;
+  }
+
+  // Assigner la nouvelle touche
+  KEYBINDS[listeningSpell] = e.code;
+  conflictEl.textContent = `✅ ${codeToAzerty(e.code)} assignée !`;
+  document.getElementById(`kb-${listeningSpell}`).classList.remove('listening');
+  listeningSpell = null;
+  refreshKeybindDisplays();
+});
+
+document.getElementById('btn-keybinds').addEventListener('click', () => {
+  refreshKeybindDisplays();
+  showScreen('screen-keybinds');
+});
+
+document.getElementById('btn-keybinds-back').addEventListener('click', () => {
+  listeningSpell = null;
+  document.querySelectorAll('.keybind-btn').forEach(b => b.classList.remove('listening'));
+  refreshKeybindDisplays();
+  showScreen('screen-intro');
+});
+
+/* ───────────────────────────────────────────────
    BOUTONS DES ÉCRANS
 ─────────────────────────────────────────────── */
 document.getElementById('btn-start').addEventListener('click', () => {
@@ -1406,3 +1522,4 @@ document.getElementById('btn-restart-win').addEventListener('click', () => {
 ─────────────────────────────────────────────── */
 // Afficher l'écran d'intro au chargement
 showScreen('screen-intro');
+refreshKeybindDisplays();
